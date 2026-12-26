@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explore_title">Explore</string>
+    <string name="explore_search_placeholder">Search local &amp; online music</string>
+    <string name="explore_scope_all">All</string>
+    <string name="explore_scope_tracks">Tracks</string>
+    <string name="explore_scope_artists">Artists</string>
+    <string name="explore_scope_albums">Albums</string>
+    <string name="explore_scope_playlists">Playlists</string>
+
+    <string name="explore_section_recent">Recent searches</string>
+    <string name="explore_section_your_genres">Your genres</string>
+    <string name="explore_remove_recent">Remove recent search</string>
+    <string name="explore_section_moods">Moods &amp; Genres</string>
+    <string name="explore_section_local">On this device (%1$d)</string>
+    <string name="explore_section_online">Online results (%1$d)</string>
+    <string name="explore_section_collections">Playlists &amp; albums (%1$d)</string>
+    <string name="explore_searching_online">Searching online…</string>
+    <string name="explore_online_offline">Online catalog unavailable right now. Check your connection or try IPv4-first DNS in Settings.</string>
+    <string name="explore_retry">Retry</string>
+    <string name="explore_mood_phonk">Phonk / Funk</string>
+    <string name="explore_mood_calm">Calm &amp; Ambient</string>
+    <string name="explore_mood_focus">Deep Focus</string>
+    <string name="explore_mood_acoustic">Acoustic Warmth</string>
+    <string name="explore_mood_electronic">Late Electronic</string>
+    <string name="explore_mood_workout">Energy &amp; Pace</string>
+    <string name="explore_mood_hiphop">Hip-Hop / Rap</string>
+    <string name="explore_mood_rain">Monsoon Rain</string>
+
+    <string name="explore_empty_title">No matching tracks</string>
+    <string name="explore_empty_desc">Try a different keyword or switch search filters.</string>
+</resources>

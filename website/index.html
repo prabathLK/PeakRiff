@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PeakRiff — Free Open-Source Music Player for Android, Windows &amp; iOS</title>
+  <meta name="description" content="Download PeakRiff, a free open-source music player by Amila Prabath Kumara for Android, Windows, iOS, macOS, and Linux with word-synced kinetic lyrics, offline downloads, and encrypted LAN sync.">
+  <meta name="keywords" content="PeakRiff, open source music player, Android music player, Windows music player, iOS music player IPA, word-synced lyrics, offline music player, Feather repo, SideStore repo, Amila Prabath Kumara, Prabath Kumara">
+  <meta name="author" content="Amila Prabath Kumara">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#050507">
+  <meta name="application-name" content="PeakRiff">
+  <link rel="canonical" href="https://peakriff.prabath.top/">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/peakriff-icon.png">
+  <meta property="og:site_name" content="PeakRiff">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="PeakRiff — Free Open-Source Music Player for Android, Windows &amp; iOS">
+  <meta property="og:description" content="Word-synced kinetic lyrics at 60–120fps, offline quality downloads, adaptive OLED surfaces, local-only stats, and encrypted LAN sync between mobile and PC.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://peakriff.prabath.top/">
+  <meta property="og:image" content="https://peakriff.prabath.top/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="PeakRiff open-source music player interface with kinetic synced lyrics across Android, Windows, iOS, macOS, and Linux">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PeakRiff — Fast, Private Open-Source Music Player">
+  <meta name="twitter:description" content="Word-synced kinetic lyrics, offline downloads, OLED adaptive themes, and encrypted Wi-Fi sync for Android, Windows, iOS, macOS, and Linux.">
+  <meta name="twitter:image" content="https://peakriff.prabath.top/assets/og-preview.jpg">
+  <meta name="twitter:image:alt" content="PeakRiff open-source music player preview">
+  <link rel="icon" type="image/svg+xml" href="assets/peakriff-icon.svg">
+  <link rel="icon" type="image/png" href="assets/peakriff-icon.png">
+  <link rel="shortcut icon" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://peakriff.prabath.top/#website",
+        "name": "PeakRiff",
+        "url": "https://peakriff.prabath.top/",
+        "description": "Official download page and installation guide for PeakRiff, a free open-source music player by Amila Prabath Kumara.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.prabath.top/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.prabath.top/#person",
+        "name": "Amila Prabath Kumara",
+        "alternateName": "Prabath Kumara",
+        "url": "https://www.prabath.top/",
+        "sameAs": [
+          "https://github.com/prabathLK",
+          "https://www.prabath.top/"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://peakriff.prabath.top/#app",
+        "name": "PeakRiff",
+        "applicationCategory": "MultimediaApplication",
+        "applicationSubCategory": "MusicPlayer",
+        "operatingSystem": "Android 8.0+, Windows 10, Windows 11, iOS 16+, macOS 13+, Linux",
+        "softwareVersion": "1.0.4",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Open-source music player featuring 60–120fps word-synced kinetic lyrics, offline quality downloads, adaptive OLED gradients, local-only listening statistics, and encrypted ECDH P-256 + AES-256-GCM LAN sync between phone and PC.",
+        "url": "https://peakriff.prabath.top/",
+        "downloadUrl": "https://github.com/prabathLK/PeakRiff/releases/latest",
+        "installUrl": "https://peakriff.prabath.top/#downloads",
+        "screenshot": "https://peakriff.prabath.top/assets/og-preview.jpg",
+        "image": "https://peakriff.prabath.top/assets/peakriff-icon.png",
+        "license": "https://github.com/prabathLK/PeakRiff/blob/main/LICENSE",
+        "author": {
+          "@id": "https://www.prabath.top/#person"
+        },
+        "featureList": [
+          "60–120fps draw-phase word-synced kinetic lyrics with multi-source timing verification",
+          "Offline track and full-playlist downloads with selectable audio quality",
+          "Encrypted local Wi-Fi pairing between Android and Desktop using ECDH P-256 and AES-256-GCM",
+          "100% local listening statistics with zero ads, trackers, or required accounts",
+          "Universal iOS source.json feed for Feather, SideStore, AltStore, and ESign"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://peakriff.prabath.top/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Prabath Kumara",
+            "item": "https://www.prabath.top/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "PeakRiff",
+            "item": "https://peakriff.prabath.top/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://peakriff.prabath.top/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is PeakRiff free and open source?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PeakRiff is completely free, contains zero ads or tracking SDKs, and publishes its full source code and release packages on GitHub under prabathLK/PeakRiff."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the safest way to install PeakRiff on iOS (iPhone)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PeakRiff publishes a clean unsigned IPA and a universal source.json feed. For maximum safety with zero revokes, install it using Feather with your own certificate (no PC needed) or SideStore + LiveContainer using your free Apple ID."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does PeakRiff track listening history or require an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every core feature works in guest mode without signing in. Daily, monthly, and lifetime play statistics are stored strictly in your local on-device database and never leave your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does encrypted Mobile-to-PC sync work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When your phone and computer are on the same Wi-Fi network, PeakRiff negotiates ephemeral ECDH P-256 keys, verifies a 6-digit PIN via mutual HMAC-SHA256 proofs, and transfers your optional session directly over LAN encrypted with AES-256-GCM — with zero cloud servers involved."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why are PeakRiff's word-synced lyrics smooth even on older devices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PeakRiff avoids expensive GPU blur layers and renders word-by-word kinetic progress directly inside the draw phase using lightweight opacity and glow compositing, keeping frame pacing smooth at 60–120fps on both phones and laptops."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+
+  <!-- Floating Pill Navbar (matched to prabath.top) -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="pill-nav nav-bar" aria-label="Primary navigation">
+        <div class="brand-group">
+          <a href="#top" aria-label="PeakRiff Home">
+            <img src="assets/peakriff-icon.svg" alt="PeakRiff icon" class="brand-icon" width="34" height="34">
+          </a>
+          <div class="brand-text">
+            <a href="#top" class="brand-name">PeakRiff</a>
+            <span class="brand-sub">by <a href="https://www.prabath.top" target="_blank" rel="noopener">Prabath Kumara</a></span>
+          </div>
+        </div>
+
+        <div class="nav-links" role="navigation">
+          <a href="#top" class="nav-link is-active" data-nav="top">Overview</a>
+          <a href="#downloads" class="nav-link" data-nav="downloads">Downloads</a>
+          <a href="#guide" class="nav-link" data-nav="guide">Install Guide</a>
+          <a href="#features" class="nav-link" data-nav="features">Features</a>
+          <a href="#faq" class="nav-link" data-nav="faq">FAQ</a>
+          <a href="privacy.html" class="nav-link">Privacy</a>
+        </div>
+
+        <div class="nav-actions">
+          <a href="https://www.prabath.top" class="pill-3d pill-icon" title="Back to prabath.top" aria-label="Prabath Kumara Portfolio" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+          </a>
+          <a href="https://github.com/prabathLK/PeakRiff" data-bind="repoUrl" class="pill-3d pill-icon" title="PeakRiff on GitHub" aria-label="GitHub Repository" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.88-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.36-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.35 9.35 0 0 1 12 6.91c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2Z"/></svg>
+          </a>
+          <a href="#downloads" class="pill-primary" style="padding: 8px 15px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span class="nav-cta-text">Download</span>
+          </a>
+          <button type="button" class="pill-3d pill-icon mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <div class="card-3d mobile-drawer" id="mobileDrawer">
+        <div class="mobile-drawer-list">
+          <a href="#top">Overview</a>
+          <a href="#downloads">Downloads</a>
+          <a href="#guide">Install Guide (iOS, Android &amp; PC)</a>
+          <a href="#features">Features</a>
+          <a href="#faq">FAQ</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="https://www.prabath.top" target="_blank" rel="noopener">Back to prabath.top &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container page-main">
+    <!-- Hero -->
+    <section class="hero-grid" aria-label="PeakRiff overview">
+      <div>
+        <div class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Open Source · <span data-bind="versionTag">v1.0.4</span> · Android, Windows &amp; iOS</span>
+        </div>
+        <h1 class="hero-title">A fast, private music player built for daily listening.</h1>
+        <p class="hero-subtitle">
+          Word-synced kinetic lyrics, adaptive OLED surfaces, offline quality selection, and encrypted local-network sync between your phone and computer. Zero ads, zero tracking, no account required.
+        </p>
+        <div class="hero-actions">
+          <a href="#downloads" id="heroPrimaryCta" class="pill-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span id="heroPrimaryLabel">Download PeakRiff</span>
+          </a>
+          <a href="#guide" class="pill-3d">iOS &amp; Setup Guide</a>
+          <a href="https://github.com/prabathLK/PeakRiff" data-bind="repoUrl" class="pill-3d" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <div class="hero-meta-row">
+          <span>Direct GitHub Releases</span>
+          <span>100% Local Stats</span>
+          <span>AES-256-GCM LAN Sync</span>
+        </div>
+      </div>
+
+      <!-- Featured Release + Live Kinetic Lyrics Preview Card -->
+      <aside class="card-3d showcase-card" aria-label="PeakRiff Now Playing preview">
+        <div class="showcase-glow" aria-hidden="true"></div>
+        <div class="showcase-header">
+          <span class="release-tag">Latest Build · <span data-bind="versionTag">v1.0.4</span></span>
+          <span class="codec-badge">OPUS · 160 kbps</span>
+        </div>
+
+        <div class="lyrics-stage">
+          <div class="lyrics-lines" id="lyricsPreviewStage" aria-live="off">
+            <!-- Hydrated by app.js for smooth 60fps word sweep preview -->
+          </div>
+          <div class="showcase-progress" aria-hidden="true">
+            <div class="showcase-progress-fill" id="showcaseProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="mini-controls">
+          <div class="mini-track">
+            <img src="assets/peakriff-icon.svg" alt="" class="mini-art" width="38" height="38">
+            <div style="min-width: 0;">
+              <div class="mini-track-title">Midnight Signal</div>
+              <div class="mini-track-artist">Synced lyrics preview · 60fps draw-phase</div>
+            </div>
+          </div>
+          <button type="button" class="morph-play-btn" id="previewPlayToggle" aria-label="Pause lyrics preview" title="Play / Pause preview">
+            <svg id="previewPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Downloads Section -->
+    <section id="downloads" class="section-block" aria-labelledby="downloadsHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="downloadsHeading" class="section-title">Downloads</h2>
+          <p class="section-desc">All packages are built from source and served directly through GitHub Releases under <code>prabathLK/PeakRiff</code>.</p>
+        </div>
+        <a href="https://github.com/prabathLK/PeakRiff/releases" data-bind="releasesUrl" class="pill-3d" style="padding: 7px 14px; font-size: 12.5px;" target="_blank" rel="noopener">All Releases &nearr;</a>
+      </div>
+
+      <div class="downloads-grid">
+        <!-- Android -->
+        <article class="card-3d platform-card" data-platform-card="android">
+          <div>
+            <div class="platform-top">
+              <div class="platform-id">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.87-.5l-1.87 3.24A11.4 11.4 0 0 0 12 8c-1.7 0-3.3.37-4.7 1.04L5.43 5.8a.5.5 0 0 0-.87.5L6.4 9.48C3.8 10.97 2.08 13.66 2 16.8h20c-.08-3.14-1.8-5.83-4.4-7.32ZM8.5 14a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>
+                </div>
+                <div>
+                  <h3 class="platform-name">Android</h3>
+                  <div class="platform-req">Android 8.0 – 17 · Universal APK</div>
+                </div>
+              </div>
+              <span class="chip-badge is-accent" data-size="android">APK · 4.4 MB</span>
+            </div>
+            <p class="platform-desc" style="margin-top: 14px;">
+              Native Jetpack Compose &amp; Media3 player. Includes background playback, Bluetooth/headset controls, offline quality downloads, sleep timer, and encrypted PC pairing.
+            </p>
+          </div>
+          <div class="platform-actions">
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-android.apk" data-dl="android" class="pill-primary">Download APK</a>
+            <button type="button" class="pill-3d" data-jump-guide="android">Install Guide</button>
+          </div>
+        </article>
+
+        <!-- Windows -->
+        <article class="card-3d platform-card" data-platform-card="windows">
+          <div>
+            <div class="platform-top">
+              <div class="platform-id">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.25L21 3v8.5h-9.5V4.25ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.25V12.5Z"/></svg>
+                </div>
+                <div>
+                  <h3 class="platform-name">Windows</h3>
+                  <div class="platform-req">Windows 10 / 11 · 64-bit Installer</div>
+                </div>
+              </div>
+              <span class="chip-badge" data-size="windows">MSI · 137 MB</span>
+            </div>
+            <p class="platform-desc" style="margin-top: 14px;">
+              Standalone desktop app with bundled runtime, borderless F11 fullscreen, live side-panel lyrics, local folder scanning, and one-tap Wi-Fi pairing from your Android phone.
+            </p>
+          </div>
+          <div class="platform-actions">
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-windows.msi" data-dl="windows" class="pill-primary">Download MSI</a>
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-windows-portable.zip" data-dl="windowsPortable" class="pill-3d">Portable ZIP</a>
+            <button type="button" class="pill-3d" data-jump-guide="windows">Setup</button>
+          </div>
+        </article>
+
+        <!-- iOS -->
+        <article class="card-3d platform-card" data-platform-card="ios">
+          <div>
+            <div class="platform-top">
+              <div class="platform-id">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M16.36 12.76c-.02-2.06 1.68-3.05 1.76-3.1-0.96-1.4-2.46-1.59-2.99-1.61-1.27-.13-2.49.75-3.13.75-.65 0-1.64-.73-2.7-.71-1.39.02-2.67.81-3.39 2.06-1.45 2.52-.37 6.24 1.04 8.28.69 1 1.51 2.12 2.59 2.08 1.04-.04 1.43-.67 2.69-.67 1.25 0 1.61.67 2.71.65 1.12-.02 1.83-1.01 2.51-2.02.8-1.17 1.13-2.3 1.15-2.36-.03-.01-2.21-.85-2.24-3.35ZM14.3 6.62c.57-.7.96-1.66.85-2.62-.82.03-1.82.55-2.41 1.24-.52.61-.98 1.59-.86 2.53.92.07 1.85-.46 2.42-1.15Z"/></svg>
+                </div>
+                <div>
+                  <h3 class="platform-name">iOS</h3>
+                  <div class="platform-req">iOS 16 – 26 · Unsigned IPA &amp; Repo</div>
+                </div>
+              </div>
+              <span class="chip-badge is-mint" data-size="ios">IPA · Sideload</span>
+            </div>
+            <p class="platform-desc" style="margin-top: 14px;">
+              Clean unsigned <code>.ipa</code> distributed via GitHub Releases alongside a universal <code>source.json</code> feed compatible with Feather, SideStore, AltStore, LiveContainer, and ESign.
+            </p>
+          </div>
+          <div class="platform-actions">
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa" data-dl="ios" class="pill-primary pill-mint">Download IPA</a>
+            <button type="button" class="pill-3d" id="copyRepoCardBtn">Copy Repo URL</button>
+            <button type="button" class="pill-3d" data-jump-guide="ios">4 Install Methods</button>
+          </div>
+        </article>
+
+        <!-- macOS & Linux -->
+        <article class="card-3d platform-card" data-platform-card="desktop-other">
+          <div>
+            <div class="platform-top">
+              <div class="platform-id">
+                <div class="platform-icon-box" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>
+                </div>
+                <div>
+                  <h3 class="platform-name">macOS &amp; Linux</h3>
+                  <div class="platform-req">macOS 13+ · Ubuntu / Debian / Arch</div>
+                </div>
+              </div>
+              <span class="chip-badge">DMG · DEB</span>
+            </div>
+            <p class="platform-desc" style="margin-top: 14px;">
+              Same hardware-accelerated desktop client packaged natively for macOS and Linux. Supports local libraries, synced lyrics, keyboard shortcuts, and LAN phone sync.
+            </p>
+          </div>
+          <div class="platform-actions">
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-macos.dmg" data-dl="macos" class="pill-3d">macOS DMG</a>
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-linux.deb" data-dl="linux" class="pill-3d">Linux DEB</a>
+            <button type="button" class="pill-3d" data-jump-guide="other">Notes</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Multi-Platform Installation Guide -->
+    <section id="guide" class="section-block" aria-labelledby="guideHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="guideHeading" class="section-title">Installation Guide</h2>
+          <p class="section-desc">Clear, verified install instructions for every platform. Pick the iOS method that fits how you manage certificates and updates.</p>
+        </div>
+      </div>
+
+      <div class="guide-tabs" role="tablist" aria-label="Platform installation tabs">
+        <button type="button" class="guide-tab is-active" role="tab" aria-selected="true" data-tab="ios">iOS (4 Methods)</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-tab="android">Android</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-tab="windows">Windows</button>
+        <button type="button" class="guide-tab" role="tab" aria-selected="false" data-tab="other">macOS &amp; Linux</button>
+      </div>
+
+      <!-- iOS Tab -->
+      <div class="guide-panel is-active" data-panel="ios" role="tabpanel">
+        <!-- Universal Repo URL Box -->
+        <div class="card-3d repo-strip">
+          <div class="repo-strip-top">
+            <div>
+              <div class="repo-strip-title">Universal iOS Source Repository</div>
+              <div class="repo-strip-sub">Add this link once in Feather, SideStore, AltStore, or ESign for one-tap installs and update alerts.</div>
+            </div>
+            <a href="source.json" class="pill-3d" style="padding: 6px 12px; font-size: 12px;" target="_blank" rel="noopener">Inspect source.json &nearr;</a>
+          </div>
+          <div class="repo-url-bar">
+            <code class="repo-url-code" id="repoUrlDisplay">https://peakriff.prabath.top/source.json</code>
+            <button type="button" class="pill-primary" id="copyRepoBtn" style="padding: 8px 15px; font-size: 12.5px;">Copy Repo URL</button>
+          </div>
+          <div class="quick-repo-links">
+            <a id="sidestoreDeepLink" href="sidestore://source?url=https%3A%2F%2Fpeakriff.prabath.top%2Fsource.json" class="pill-3d" style="padding: 7px 13px; font-size: 12.5px;">Open in SideStore</a>
+            <a id="altstoreDeepLink" href="altstore://source?url=https%3A%2F%2Fpeakriff.prabath.top%2Fsource.json" class="pill-3d" style="padding: 7px 13px; font-size: 12.5px;">Open in AltStore</a>
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa" data-dl="ios" class="pill-3d" style="padding: 7px 13px; font-size: 12.5px;">Direct .ipa File</a>
+          </div>
+        </div>
+
+        <!-- Honest Comparison Table -->
+        <div class="card-3d compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>PC Needed?</th>
+                <th>Cost</th>
+                <th>Revoke / Blacklist Risk</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-method">Feather + Personal Cert</td>
+                <td>No (on-device)</td>
+                <td>Free app + cert</td>
+                <td><span class="chip-badge is-mint">None</span></td>
+                <td>Open-source, zero tracking, 1-year reliability without a PC</td>
+              </tr>
+              <tr>
+                <td class="compare-method">SideStore + LiveContainer</td>
+                <td>5-min initial setup only</td>
+                <td>100% Free</td>
+                <td><span class="chip-badge is-mint">None</span></td>
+                <td>Free Apple ID, Wi-Fi auto-refresh, unlimited app slots</td>
+              </tr>
+              <tr>
+                <td class="compare-method">AltStore / Sideloadly</td>
+                <td>PC or Mac</td>
+                <td>100% Free</td>
+                <td><span class="chip-badge is-mint">None</span></td>
+                <td>Simple classic install with 7-day Wi-Fi refresh</td>
+              </tr>
+              <tr>
+                <td class="compare-method">ESign (Enterprise Cert)</td>
+                <td>No (on-device)</td>
+                <td>Free</td>
+                <td><span class="chip-badge is-warn">High (revokes)</span></td>
+                <td>Users who already manage their own ESign + DNS setup</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4 Step-by-Step iOS Method Cards -->
+        <div class="methods-grid">
+          <!-- Method 1: Feather -->
+          <article class="card-3d method-card">
+            <div class="method-head">
+              <div>
+                <h3 class="method-title">1. Feather (Recommended · No PC)</h3>
+                <p class="method-summary">Open-source (GPLv3), zero telemetry, runs directly on iPhone.</p>
+              </div>
+              <span class="chip-badge is-mint">Safest No-PC</span>
+            </div>
+            <ol class="step-list">
+              <li><span class="step-num">1</span><span>Install <strong>Feather</strong> on your iPhone and import your personal <code>.p12</code> certificate and <code>.mobileprovision</code> profile under <strong>Settings &rarr; Certificates</strong>.</span></li>
+              <li><span class="step-num">2</span><span>Open the <strong>Sources</strong> tab, tap <strong>+</strong>, and paste the PeakRiff repository URL copied above.</span></li>
+              <li><span class="step-num">3</span><span>Select <strong>PeakRiff</strong> from the source list, tap <strong>Get</strong>, then sign and install directly on-device.</span></li>
+              <li><span class="step-num">4</span><span>Future releases appear inside Feather automatically with no DNS workarounds or 7-day expiry.</span></li>
+            </ol>
+          </article>
+
+          <!-- Method 2: SideStore + LiveContainer -->
+          <article class="card-3d method-card">
+            <div class="method-head">
+              <div>
+                <h3 class="method-title">2. SideStore + LiveContainer (Free)</h3>
+                <p class="method-summary">Uses your own free Apple ID. Zero blacklist risk, refreshes over Wi-Fi.</p>
+              </div>
+              <span class="chip-badge is-accent">Best Free</span>
+            </div>
+            <ol class="step-list">
+              <li><span class="step-num">1</span><span>Set up <strong>SideStore</strong> once using a computer, then enable <strong>Developer Mode</strong> in <code>Settings &rarr; Privacy &amp; Security</code>.</span></li>
+              <li><span class="step-num">2</span><span>Tap <strong>Open in SideStore</strong> above (or paste the <code>source.json</code> URL in <strong>Sources &rarr; +</strong>) to add PeakRiff.</span></li>
+              <li><span class="step-num">3</span><span>Optional: Install <strong>LiveContainer</strong> via SideStore and import <code>PeakRiff-ios-unsigned.ipa</code> inside it to avoid the 3-app free Apple ID limit.</span></li>
+              <li><span class="step-num">4</span><span>Refresh once every 7 days directly from SideStore over Wi-Fi &mdash; no cable or PC needed again.</span></li>
+            </ol>
+          </article>
+
+          <!-- Method 3: AltStore / Sideloadly -->
+          <article class="card-3d method-card">
+            <div class="method-head">
+              <div>
+                <h3 class="method-title">3. AltStore or Sideloadly</h3>
+                <p class="method-summary">Straightforward PC/Mac install with standard Apple signing.</p>
+              </div>
+              <span class="chip-badge">Classic</span>
+            </div>
+            <ol class="step-list">
+              <li><span class="step-num">1</span><span>Download <code>PeakRiff-ios-unsigned.ipa</code> from the Downloads section (or tap <strong>Open in AltStore</strong> above).</span></li>
+              <li><span class="step-num">2</span><span><strong>AltStore:</strong> Open AltStore on iPhone &rarr; <strong>My Apps &rarr; +</strong> &rarr; pick the downloaded <code>.ipa</code> while AltServer is running on your computer.</span></li>
+              <li><span class="step-num">3</span><span><strong>Sideloadly:</strong> Connect your iPhone over USB, drag the <code>.ipa</code> into Sideloadly, sign in with your Apple ID, and click <strong>Start</strong>.</span></li>
+              <li><span class="step-num">4</span><span>Trust your developer profile once in <code>Settings &rarr; General &rarr; VPN &amp; Device Management</code>.</span></li>
+            </ol>
+          </article>
+
+          <!-- Method 4: ESign -->
+          <article class="card-3d method-card">
+            <div class="method-head">
+              <div>
+                <h3 class="method-title">4. ESign (Existing Users)</h3>
+                <p class="method-summary">Works directly with our clean IPA and universal repo feed.</p>
+              </div>
+              <span class="chip-badge is-warn">Advanced</span>
+            </div>
+            <ol class="step-list">
+              <li><span class="step-num">1</span><span>Open ESign &rarr; <strong>AppStore &rarr; App Source &rarr; +</strong> and paste <code>https://peakriff.prabath.top/source.json</code>.</span></li>
+              <li><span class="step-num">2</span><span>Alternatively, download <code>PeakRiff-ios-unsigned.ipa</code> in Safari and share/import it into ESign&rsquo;s <strong>File</strong> tab.</span></li>
+              <li><span class="step-num">3</span><span>Tap the imported package &rarr; <strong>Signature</strong> &rarr; sign with your active certificate, then tap <strong>Install</strong>.</span></li>
+            </ol>
+          </article>
+        </div>
+
+        <!-- Honest Safety & Privacy Notice -->
+        <div class="callout-box" role="note">
+          <h4 class="callout-title">Safety &amp; Privacy Note for iOS</h4>
+          <p class="callout-text">
+            PeakRiff only publishes clean, auditable, unsigned <code>.ipa</code> packages built from source &mdash; we never bundle or recommend leaked enterprise certificates or unknown DNS profiles. Public enterprise certificates are regularly revoked by Apple, and installing untrusted DNS profiles can expose your browsing queries. For maximum device safety and zero revokes, use <strong>Feather</strong> with your own certificate or <strong>SideStore</strong> with your free Apple ID.
+          </p>
+        </div>
+      </div>
+
+      <!-- Android Tab -->
+      <div class="guide-panel" data-panel="android" role="tabpanel">
+        <div class="card-3d single-guide-card">
+          <div class="method-head">
+            <div>
+              <h3 class="method-title">Installing PeakRiff on Android</h3>
+              <p class="method-summary">Supports Android 8.0 through Android 17. No root or extra services required.</p>
+            </div>
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-android.apk" data-dl="android" class="pill-primary" style="padding: 8px 15px; font-size: 12.5px;">Download APK</a>
+          </div>
+          <ol class="step-list">
+            <li><span class="step-num">1</span><span>Download <code>PeakRiff-android.apk</code> from the button above or directly from GitHub Releases.</span></li>
+            <li><span class="step-num">2</span><span>Open the APK file. If prompted by Android, enable <strong>Allow from this source</strong> for your browser or file manager.</span></li>
+            <li><span class="step-num">3</span><span>Launch PeakRiff, pick your favorite genres and default audio quality during the quick first-run setup, and grant notification permission so lock-screen and Bluetooth controls work reliably.</span></li>
+            <li><span class="step-num">4</span><span><strong>Tip for smooth background audio:</strong> On phones with aggressive battery killers, set PeakRiff&rsquo;s battery usage to <strong>Unrestricted</strong> in Android App Info.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Windows Tab -->
+      <div class="guide-panel" data-panel="windows" role="tabpanel">
+        <div class="card-3d single-guide-card">
+          <div class="method-head">
+            <div>
+              <h3 class="method-title">Installing &amp; Pairing on Windows</h3>
+              <p class="method-summary">Windows 10 &amp; 11 (64-bit). Includes a bundled runtime &mdash; no separate Java install needed.</p>
+            </div>
+            <a href="https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-windows.msi" data-dl="windows" class="pill-primary" style="padding: 8px 15px; font-size: 12.5px;">Download MSI</a>
+          </div>
+          <ol class="step-list">
+            <li><span class="step-num">1</span><span>Run <code>PeakRiff-windows.msi</code> (or extract <code>PeakRiff-windows-portable.zip</code> and launch <code>PeakRiff.exe</code>).</span></li>
+            <li><span class="step-num">2</span><span>Because open-source indie builds are not code-signed with a paid EV certificate, Windows SmartScreen may appear on first launch. Click <strong>More info &rarr; Run anyway</strong> to continue.</span></li>
+            <li><span class="step-num">3</span><span><strong>Encrypted Phone-to-PC Pairing:</strong> Connect your phone and PC to the same Wi-Fi, open <strong>Sign in &amp; Sync</strong> on Windows, then open <code>Settings &rarr; Link Desktop PC</code> on Android and enter the 6-digit PIN. Session credentials transfer locally using ECDH P-256 + AES-256-GCM.</span></li>
+            <li><span class="step-num">4</span><span>Press <code>F11</code> anytime for borderless fullscreen mode, or <code>Ctrl + Space</code> / <code>Ctrl + Left / Right</code> for playback controls.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- macOS & Linux Tab -->
+      <div class="guide-panel" data-panel="other" role="tabpanel">
+        <div class="card-3d single-guide-card">
+          <div class="method-head">
+            <div>
+              <h3 class="method-title">Installing on macOS &amp; Linux</h3>
+              <p class="method-summary">Built from the same Compose Desktop codebase via GitHub Actions.</p>
+            </div>
+            <a href="https://github.com/prabathLK/PeakRiff/releases" data-bind="releasesUrl" class="pill-3d" style="padding: 8px 15px; font-size: 12.5px;" target="_blank" rel="noopener">GitHub Releases &nearr;</a>
+          </div>
+          <ol class="step-list">
+            <li><span class="step-num">1</span><span><strong>macOS:</strong> Open <code>PeakRiff-macos.dmg</code> and drag PeakRiff into Applications. Since community builds are unsigned, remove the quarantine flag once via Terminal: <code>xattr -cr /Applications/PeakRiff.app</code>.</span></li>
+            <li><span class="step-num">2</span><span><strong>Debian / Ubuntu:</strong> Install the <code>.deb</code> package with <code>sudo apt install ./PeakRiff-linux.deb</code>.</span></li>
+            <li><span class="step-num">3</span><span><strong>Build from source:</strong> Clone the repository and run <code>./gradlew :desktop:run</code> with JDK 21 installed.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Bento -->
+    <section id="features" class="section-block" aria-labelledby="featuresHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="featuresHeading" class="section-title">What&rsquo;s Built In</h2>
+          <p class="section-desc">Focused on playback stability, responsive typography, and keeping your listening data on your own devices.</p>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h12"/><path d="M4 18h8"/></svg>
+          </div>
+          <h3 class="feature-title">Word-Synced Kinetic Lyrics</h3>
+          <p class="feature-desc">Official timed lyrics, word-level TTML, and subtitles cross-checked against track duration. Rendered in draw-phase at 60–120fps without blur lag.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <h3 class="feature-title">Encrypted LAN Pairing</h3>
+          <p class="feature-desc">Link mobile and desktop over local Wi-Fi using ephemeral ECDH P-256 keys, mutual HMAC PIN verification, and AES-256-GCM. No cloud middleman.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+          </div>
+          <h3 class="feature-title">Offline Downloads &amp; Quality</h3>
+          <p class="feature-desc">Choose streaming and download quality per track or full playlist with a compact side progress indicator showing real KB/MB transfer speed.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>
+          </div>
+          <h3 class="feature-title">Local Listening Stats</h3>
+          <p class="feature-desc">Daily, monthly, and lifetime play counts plus most-played rankings are stored strictly in your local database and never sent to any analytics server.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z"/></svg>
+          </div>
+          <h3 class="feature-title">Tuned OLED Surfaces</h3>
+          <p class="feature-desc">True black backgrounds paired with hue-clamped album-art gradients, smooth multi-stop falloff, and custom Plus Jakarta Sans + Inter typography.</p>
+        </article>
+
+        <article class="card-3d feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          </div>
+          <h3 class="feature-title">Low-RAM Friendly</h3>
+          <p class="feature-desc">Automatic device performance tiering, bounded disk/image caches, and isolated UI timers keep scrolling responsive even on older phones and laptops.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ Section (matches FAQPage structured data) -->
+    <section id="faq" class="section-block" aria-labelledby="faqHeading">
+      <div class="section-head">
+        <div>
+          <h2 id="faqHeading" class="section-title">Frequently Asked Questions</h2>
+          <p class="section-desc">Quick answers on open-source licensing, iOS safety, local privacy, and synced lyrics.</p>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details class="card-3d faq-item" open>
+          <summary class="faq-summary">
+            <span>Is PeakRiff free and open source?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>Yes. PeakRiff is completely free, contains zero ads or tracking SDKs, and publishes its full source code and release packages on GitHub under <code>prabathLK/PeakRiff</code>.</p>
+          </div>
+        </details>
+
+        <details class="card-3d faq-item">
+          <summary class="faq-summary">
+            <span>What is the safest way to install PeakRiff on iOS (iPhone)?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>PeakRiff publishes a clean unsigned <code>.ipa</code> and a universal <code>source.json</code> feed. For maximum safety with zero revokes, install it using <strong>Feather</strong> with your own certificate (no PC needed) or <strong>SideStore + LiveContainer</strong> using your free Apple ID.</p>
+          </div>
+        </details>
+
+        <details class="card-3d faq-item">
+          <summary class="faq-summary">
+            <span>Does PeakRiff track listening history or require an account?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>No. Every core feature works in guest mode without signing in. Daily, monthly, and lifetime play statistics are stored strictly in your local on-device database and never leave your device.</p>
+          </div>
+        </details>
+
+        <details class="card-3d faq-item">
+          <summary class="faq-summary">
+            <span>How does encrypted Mobile-to-PC sync work?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>When your phone and computer are on the same Wi-Fi network, PeakRiff negotiates ephemeral ECDH P-256 keys, verifies a 6-digit PIN via mutual HMAC-SHA256 proofs, and transfers your optional session directly over LAN encrypted with AES-256-GCM &mdash; with zero cloud servers involved.</p>
+          </div>
+        </details>
+
+        <details class="card-3d faq-item">
+          <summary class="faq-summary">
+            <span>Why are PeakRiff&rsquo;s word-synced lyrics smooth even on older devices?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </summary>
+          <div class="faq-answer">
+            <p>PeakRiff avoids expensive GPU blur layers and renders word-by-word kinetic progress directly inside the draw phase using lightweight opacity and glow compositing, keeping frame pacing smooth at 60–120fps on both phones and laptops.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer (exact structure matching prabath.top) -->
+    <footer class="site-footer">
+      <div>&copy; 2026 Amila Prabath Kumara &middot; Sri Lanka</div>
+      <div class="footer-links">
+        <a href="https://www.prabath.top" target="_blank" rel="noopener">prabath.top</a>
+        <a href="https://github.com/prabathLK/PeakRiff" data-bind="repoUrl" target="_blank" rel="noopener">GitHub</a>
+        <a href="source.json" target="_blank" rel="noopener">iOS Repo</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="mailto:support@prabath.top">support@prabath.top</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

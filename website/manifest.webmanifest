@@ -1,0 +1,23 @@
+{
+  "name": "PeakRiff — Open-Source Music Player",
+  "short_name": "PeakRiff",
+  "description": "Fast, private open-source music player for Android, Windows, iOS, macOS, and Linux with word-synced kinetic lyrics, offline downloads, and encrypted LAN sync.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "icons": [
+    {
+      "src": "/assets/peakriff-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/peakriff-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

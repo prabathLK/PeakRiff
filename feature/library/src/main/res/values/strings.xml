@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="library_title">Library</string>
+    <string name="library_tab_all">All</string>
+    <string name="library_tab_local">Local</string>
+    <string name="library_tab_downloads">Downloads</string>
+    <string name="library_tab_playlists">Playlists</string>
+    <string name="library_tab_favorites">Favorites</string>
+    <string name="library_tab_insights">Insights</string>
+
+    <string name="library_stat_local">Local files</string>
+    <string name="library_stat_downloads">Offline</string>
+    <string name="library_stat_playlists">Playlists</string>
+    <string name="library_stat_favorites">Favorites</string>
+
+    <string name="library_action_folders">Filter folders</string>
+    <string name="library_action_rescan">Rescan music</string>
+    <string name="library_section_local">Device songs (%1$d)</string>
+    <string name="library_section_local_subtitle">MP3, FLAC, M4A, OPUS, WAV · Tap folder icon to include/exclude</string>
+    <string name="library_section_playlists">Your playlists (%1$d)</string>
+    <string name="library_section_favorites">Saved favorites (%1$d)</string>
+    <string name="library_hidden_folders_pill">%1$d hidden</string>
+
+    <string name="library_local_title">Scan your device music</string>
+    <string name="library_local_desc">Grant audio access to load MP3, FLAC, M4A, OPUS, and WAV tracks with folder include and exclude filters.</string>
+    <string name="library_local_action">Scan device music</string>
+    <string name="library_local_scanning">Scanning…</string>
+
+    <string name="library_downloads_title">No offline downloads yet</string>
+    <string name="library_downloads_desc">Tap Save on any online song inside the player or track menu to listen offline.</string>
+    <string name="library_section_downloads">Offline downloads (%1$d)</string>
+    <string name="library_section_active_downloads">Active downloads (%1$d)</string>
+    <string name="library_download_progress">%1$d%%</string>
+
+    <string name="library_playlists_title">No playlists created yet</string>
+    <string name="library_playlists_desc">Create a playlist, import an M3U file, or add songs from any track menu.</string>
+    <string name="library_playlist_synced">Synced</string>
+
+    <string name="library_favorites_title">No favorites yet</string>
+    <string name="library_favorites_desc">Tap the heart icon inside the player or in a song\'s menu to pin it here.</string>
+
+    <string name="library_insights_title">No listening history yet</string>
+    <string name="library_insights_desc">Start playing songs with Incognito mode off to view your private on-device stats.</string>
+    <string name="library_insights_badge">100% private · Stored only on this device</string>
+    <string name="library_insights_plays">Total plays</string>
+    <string name="library_insights_today">Today</string>
+    <string name="library_insights_month">This month</string>
+    <string name="library_insights_lifetime">Lifetime</string>
+    <string name="library_insights_top_song_label">#1 Most played song</string>
+    <string name="library_insights_summary_title">Listening stats</string>
+    <string name="library_insights_summary_line">%1$d today · %2$d this month · %3$d total</string>
+    <string name="library_insights_minutes">Minutes</string>
+    <string name="library_insights_unique">Tracks played</string>
+    <string name="library_insights_top_tracks">Most played tracks</string>
+    <string name="library_insights_top_artists">Top artists</string>
+    <string name="library_insights_play_count">%1$d plays</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_greeting_brand">PeakRiff</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_morning_alt">Morning vibes</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_afternoon_alt">Afternoon flow</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_greeting_evening_alt">Evening unwind</string>
+    <string name="home_greeting_night">Good night</string>
+    <string name="home_greeting_night_alt">Midnight vibes</string>
+    <string name="home_greeting_after_hours">After hours</string>
+
+    <string name="home_search_action">Search music</string>
+    <string name="home_scan_action">Rescan library</string>
+    <string name="home_refresh_picks">Refresh feed</string>
+    <string name="home_hero_cta_open">Open player</string>
+
+    <string name="home_filter_all">All</string>
+    <string name="home_filter_recent">Recent</string>
+    <string name="home_filter_added">Newly Added</string>
+    <string name="home_filter_favorites">Favorites</string>
+
+    <string name="home_section_quick_picks">Quick Picks</string>
+    <string name="home_section_recent">Listen again</string>
+    <string name="home_section_you_like">You Like</string>
+    <string name="home_section_you_like_subtitle">Picked from your plays, favorites, and taste</string>
+    <string name="home_section_song_mixes">Song mixes</string>
+    <string name="home_section_covers_remixes">Covers and remixes</string>
+    <string name="home_section_trending">Trending songs for you</string>
+    <string name="home_section_long_listens">Long listens</string>
+    <string name="home_section_mixed_for_you">Mixed for you</string>
+    <string name="home_section_daily_discover">Your daily discover</string>
+    <string name="home_section_similar_strapline">SIMILAR TO</string>
+    <string name="home_section_your_playlists">Your playlists</string>
+    <string name="home_section_most_played">Most Played</string>
+    <string name="home_section_most_played_subtitle">Your top songs on this device</string>
+    <string name="home_section_songs">Your Library</string>
+    <string name="home_section_songs_subtitle">%1$d tracks</string>
+    <string name="home_play_count_one">1 play</string>
+    <string name="home_play_count_badge">%1$d plays</string>
+    <string name="home_loading_picks">Personalizing your feed…</string>
+    <string name="home_mix_title">My Mix %1$d</string>
+    <string name="home_discover_mix_title">Discover Mix</string>
+    <string name="home_discover_mix_subtitle">Fresh tracks shaped around what you listen to</string>
+    <string name="home_featured_meta">%1$d tracks</string>
+
+    <string name="home_empty_filtered_title">Nothing here yet</string>
+    <string name="home_empty_filtered_desc">Play a few songs or tap the heart icon inside the player to populate this section.</string>
+    <string name="home_empty_all_title">Start listening</string>
+    <string name="home_empty_all_desc">Scan music stored on your device or search the online catalog to build your Home feed.</string>
+    <string name="home_empty_scan_cta">Scan device music</string>
+    <string name="home_empty_scanning_cta">Scanning…</string>
+    <string name="home_empty_explore_cta">Explore music</string>
+</resources>

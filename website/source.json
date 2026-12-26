@@ -1,0 +1,43 @@
+{
+  "name": "PeakRiff Official Source",
+  "identifier": "com.prabath.peakriff.source",
+  "subtitle": "Open-source releases for iOS by Prabath Kumara",
+  "description": "Official PeakRiff unsigned IPA releases served directly from GitHub Releases. Compatible with Feather, SideStore, AltStore, LiveContainer, and ESign.",
+  "iconURL": "https://peakriff.prabath.top/assets/peakriff-icon.png",
+  "website": "https://peakriff.prabath.top",
+  "tintColor": "#5E6BFF",
+  "apps": [
+    {
+      "name": "PeakRiff",
+      "bundleIdentifier": "com.prabath.peakriff",
+      "developerName": "Amila Prabath Kumara",
+      "subtitle": "Fast, private music player with kinetic synced lyrics.",
+      "localizedDescription": "PeakRiff is a free, open-source music player with word-synced kinetic lyrics, adaptive OLED themes, offline quality selection, local-only listening stats, and encrypted LAN pairing with PeakRiff Desktop.",
+      "iconURL": "https://peakriff.prabath.top/assets/peakriff-icon.png",
+      "tintColor": "#5E6BFF",
+      "category": "music",
+      "version": "1.0.4",
+      "versionDate": "2026-12-26",
+      "versionDescription": "Initial universal source feed configured for GitHub Releases.",
+      "downloadURL": "https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa",
+      "size": 0,
+      "versions": [
+        {
+          "version": "1.0.4",
+          "date": "2026-12-26",
+          "localizedDescription": "Zero-blur 60–120fps kinetic word-synced lyrics, multi-source official timing verification, and adaptive OLED dark surfaces.",
+          "downloadURL": "https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa",
+          "size": 0,
+          "minOSVersion": "16.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Used only when pairing with PeakRiff Desktop on your local Wi-Fi network."
+        }
+      }
+    }
+  ],
+  "news": []
+}

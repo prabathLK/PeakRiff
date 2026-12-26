@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="peakriff-grad" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="50%" stop-color="#5E6BFF"/>
+      <stop offset="100%" stop-color="#1FD1A5"/>
+    </linearGradient>
+    <clipPath id="peakriff-clip">
+      <rect x="18" y="18" width="72" height="72" rx="18"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#peakriff-clip)">
+    <rect x="0" y="0" width="108" height="108" fill="url(#peakriff-grad)"/>
+    <rect x="29" y="53" width="7" height="21" rx="3.5" fill="#FFFFFF" fill-opacity="0.72"/>
+    <rect x="72" y="47" width="7" height="27" rx="3.5" fill="#FFFFFF"/>
+    <path d="M40 70L50 36L57.5 58L63 45L68 70" stroke="#FFFFFF" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
