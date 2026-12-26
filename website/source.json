@@ -18,16 +18,16 @@
       "category": "music",
       "version": "1.0.4",
       "versionDate": "2026-12-26",
-      "versionDescription": "Initial universal source feed configured for GitHub Releases.",
+      "versionDescription": "Native SwiftUI iOS release — AVPlayer hardware AAC/HLS playback, zero-blur 60–120fps kinetic lyrics, offline downloads, and local-only listening stats.",
       "downloadURL": "https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa",
-      "size": 0,
+      "size": 1611634,
       "versions": [
         {
           "version": "1.0.4",
           "date": "2026-12-26",
-          "localizedDescription": "Zero-blur 60–120fps kinetic word-synced lyrics, multi-source official timing verification, and adaptive OLED dark surfaces.",
+          "localizedDescription": "Zero-blur 60–120fps kinetic word-synced lyrics, multi-source official timing verification, offline AAC/M4A downloads, and adaptive OLED dark surfaces.",
           "downloadURL": "https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa",
-          "size": 0,
+          "size": 1611634,
           "minOSVersion": "16.0"
         }
       ],
