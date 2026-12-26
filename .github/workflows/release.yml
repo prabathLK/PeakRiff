@@ -18,6 +18,8 @@ on:
         default: "desktop-unix"
         options:
           - desktop-unix
+          - linux-only
+          - macos-only
           - all
 
 permissions:
@@ -33,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.resolve.outputs.tag }}
+      build_linux: ${{ steps.resolve.outputs.build_linux }}
+      build_macos: ${{ steps.resolve.outputs.build_macos }}
       build_all: ${{ steps.resolve.outputs.build_all }}
     steps:
       - name: Resolve and validate tag
@@ -47,20 +51,27 @@ jobs:
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             TAG="$INPUT_TAG"
             BUILD_ALL=$([ "$INPUT_TARGETS" = "all" ] && echo "true" || echo "false")
+            BUILD_LINUX=$([[ "$INPUT_TARGETS" =~ ^(all|desktop-unix|linux-only)$ ]] && echo "true" || echo "false")
+            BUILD_MACOS=$([[ "$INPUT_TARGETS" =~ ^(all|desktop-unix|macos-only)$ ]] && echo "true" || echo "false")
           else
             TAG="$REF_NAME"
             BUILD_ALL="true"
+            BUILD_LINUX="true"
+            BUILD_MACOS="true"
           fi
           if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
             echo "::error::Invalid release tag format: $TAG"
             exit 1
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "build_linux=$BUILD_LINUX" >> "$GITHUB_OUTPUT"
+          echo "build_macos=$BUILD_MACOS" >> "$GITHUB_OUTPUT"
           echo "build_all=$BUILD_ALL" >> "$GITHUB_OUTPUT"
 
   build-linux:
     name: Build Linux DEB
     needs: validate
+    if: needs.validate.outputs.build_linux == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -104,7 +115,8 @@ jobs:
   build-macos:
     name: Build macOS DMG
     needs: validate
-    runs-on: macos-latest
+    if: needs.validate.outputs.build_macos == 'true'
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
@@ -222,10 +234,12 @@ jobs:
     if: |
       always() &&
       needs.validate.result == 'success' &&
-      needs.build-linux.result == 'success' &&
-      needs.build-macos.result == 'success' &&
-      (needs.build-windows.result == 'success' || needs.build-windows.result == 'skipped') &&
-      (needs.build-android.result == 'success' || needs.build-android.result == 'skipped')
+      (
+        needs.build-linux.result == 'success' ||
+        needs.build-macos.result == 'success' ||
+        needs.build-windows.result == 'success' ||
+        needs.build-android.result == 'success'
+      )
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -243,6 +257,12 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          shopt -s nullglob
+          FILES=(release-assets/*)
+          if [ "${#FILES[@]}" -eq 0 ]; then
+            echo "::error::No release artifacts found to upload"
+            exit 1
+          fi
           ls -lh release-assets/
           if ! gh release view "$RELEASE_TAG" -R "$REPO" >/dev/null 2>&1; then
             gh release create "$RELEASE_TAG" \
@@ -250,7 +270,7 @@ jobs:
               --title "PeakRiff $RELEASE_TAG" \
               --notes "Automated multi-platform release built from source via GitHub Actions. See https://peakriff.prabath.top for installation instructions."
           fi
-          for f in release-assets/*; do
+          for f in "${FILES[@]}"; do
             echo "Uploading $f to $RELEASE_TAG..."
             gh release upload "$RELEASE_TAG" "$f" -R "$REPO" --clobber
           done
