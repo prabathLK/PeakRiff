@@ -95,7 +95,7 @@ compose.desktop {
 
             linux {
                 packageName = "peakriff"
-                debMaintainer = "PeakRiff <https://prabath.top>"
+                debMaintainer = "Amila Prabath Kumara <support@prabath.top>"
                 menuGroup = "AudioVideo;Audio;Player"
                 appCategory = "AudioVideo"
                 shortcut = true

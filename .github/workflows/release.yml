@@ -1,0 +1,256 @@
+name: Build & Publish Multi-Platform Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Existing or new release tag to attach builds to (e.g. v1.0.4)"
+        required: true
+        type: string
+        default: "v1.0.4"
+      targets:
+        description: "Platforms to build"
+        required: true
+        type: choice
+        default: "desktop-unix"
+        options:
+          - desktop-unix
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref_name }}-${{ inputs.release_tag || 'tag' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate Release Tag
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.resolve.outputs.tag }}
+      build_all: ${{ steps.resolve.outputs.build_all }}
+    steps:
+      - name: Resolve and validate tag
+        id: resolve
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          INPUT_TARGETS: ${{ inputs.targets }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$INPUT_TAG"
+            BUILD_ALL=$([ "$INPUT_TARGETS" = "all" ] && echo "true" || echo "false")
+          else
+            TAG="$REF_NAME"
+            BUILD_ALL="true"
+          fi
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Invalid release tag format: $TAG"
+            exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "build_all=$BUILD_ALL" >> "$GITHUB_OUTPUT"
+
+  build-linux:
+    name: Build Linux DEB
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Linux packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fakeroot binutils
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and package Linux DEB
+        run: |
+          chmod +x gradlew
+          ./gradlew -Ppeakriff.desktopOnly=true :desktop:test :desktop:packageDeb --no-daemon --stacktrace
+
+      - name: Prepare Linux artifact
+        run: |
+          set -euo pipefail
+          mkdir -p dist-linux
+          DEB_FILE=$(find desktop/build/compose/binaries/main/deb -maxdepth 1 -name '*.deb' | head -n 1)
+          test -n "$DEB_FILE"
+          cp "$DEB_FILE" dist-linux/PeakRiff-linux.deb
+          ls -lh dist-linux/PeakRiff-linux.deb
+
+      - name: Upload Linux artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peakriff-linux
+          path: dist-linux/PeakRiff-linux.deb
+          if-no-files-found: error
+          retention-days: 7
+
+  build-macos:
+    name: Build macOS DMG
+    needs: validate
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and package macOS DMG
+        run: |
+          chmod +x gradlew
+          ./gradlew -Ppeakriff.desktopOnly=true :desktop:test :desktop:packageDmg --no-daemon --stacktrace
+
+      - name: Prepare macOS artifact
+        run: |
+          set -euo pipefail
+          mkdir -p dist-macos
+          DMG_FILE=$(find desktop/build/compose/binaries/main/dmg -maxdepth 1 -name '*.dmg' | head -n 1)
+          test -n "$DMG_FILE"
+          cp "$DMG_FILE" dist-macos/PeakRiff-macos.dmg
+          ls -lh dist-macos/PeakRiff-macos.dmg
+
+      - name: Upload macOS artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peakriff-macos
+          path: dist-macos/PeakRiff-macos.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  build-windows:
+    name: Build Windows MSI & Portable ZIP
+    needs: validate
+    if: needs.validate.outputs.build_all == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and package Windows MSI & Portable
+        shell: pwsh
+        run: |
+          .\gradlew.bat "-Ppeakriff.desktopOnly=true" :desktop:test :desktop:packageMsi :desktop:createDistributable --no-daemon --stacktrace
+          New-Item -ItemType Directory -Force -Path dist-windows | Out-Null
+          $msi = Get-ChildItem desktop\build\compose\binaries\main\msi\*.msi | Select-Object -First 1
+          if (-not $msi) { throw "MSI output missing" }
+          Copy-Item $msi.FullName dist-windows\PeakRiff-windows.msi -Force
+          Compress-Archive -Path desktop\build\compose\binaries\main\app\PeakRiff -DestinationPath dist-windows\PeakRiff-windows-portable.zip -CompressionLevel Optimal -Force
+          Get-ChildItem dist-windows
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: peakriff-windows
+          path: |
+            dist-windows/PeakRiff-windows.msi
+            dist-windows/PeakRiff-windows-portable.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  build-android:
+    name: Build Android APK
+    needs: validate
+    if: needs.validate.outputs.build_all == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept SDK licenses
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Test and assemble Android APK
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:testDebugUnitTest :app:assemblePreviewRelease --no-daemon --stacktrace
+          mkdir -p dist-android
+          cp app/build/outputs/apk/previewRelease/app-previewRelease.apk dist-android/PeakRiff-android.apk
+          ls -lh dist-android/PeakRiff-android.apk
+
+      - name: Upload Android artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peakriff-android
+          path: dist-android/PeakRiff-android.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-release:
+    name: Attach Packages to GitHub Release
+    needs: [validate, build-linux, build-macos, build-windows, build-android]
+    if: |
+      always() &&
+      needs.validate.result == 'success' &&
+      needs.build-linux.result == 'success' &&
+      needs.build-macos.result == 'success' &&
+      (needs.build-windows.result == 'success' || needs.build-windows.result == 'skipped') &&
+      (needs.build-android.result == 'success' || needs.build-android.result == 'skipped')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Verify and upload release assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ needs.validate.outputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          ls -lh release-assets/
+          if ! gh release view "$RELEASE_TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" \
+              -R "$REPO" \
+              --title "PeakRiff $RELEASE_TAG" \
+              --notes "Automated multi-platform release built from source via GitHub Actions. See https://peakriff.prabath.top for installation instructions."
+          fi
+          for f in release-assets/*; do
+            echo "Uploading $f to $RELEASE_TAG..."
+            gh release upload "$RELEASE_TAG" "$f" -R "$REPO" --clobber
+          done

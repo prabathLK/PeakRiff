@@ -100,23 +100,58 @@
 
       const formatMb = (bytes) => `${(bytes / (1024 * 1024)).toFixed(bytes < 20 * 1024 * 1024 ? 1 : 0)} MB`;
       const matchers = [
-        { key: "android", ext: ".apk", prefix: "APK" },
-        { key: "windows", ext: ".msi", prefix: "MSI" },
-        { key: "windowsPortable", ext: "-portable.zip", prefix: null },
-        { key: "ios", ext: ".ipa", prefix: "IPA" },
-        { key: "macos", ext: ".dmg", prefix: "DMG" },
-        { key: "linux", ext: ".deb", prefix: "DEB" },
+        { key: "android", ext: ".apk", prefix: "APK", labelReady: "Download APK", guide: "android" },
+        { key: "windows", ext: ".msi", prefix: "MSI", labelReady: "Download MSI", guide: "windows" },
+        { key: "windowsPortable", ext: "-portable.zip", prefix: null, labelReady: "Portable ZIP", guide: "windows" },
+        { key: "ios", ext: ".ipa", prefix: "IPA", labelReady: "Download IPA", guide: "ios" },
+        { key: "macos", ext: ".dmg", prefix: "DMG", labelReady: "macOS DMG", guide: "other" },
+        { key: "linux", ext: ".deb", prefix: "DEB", labelReady: "Linux DEB", guide: "other" },
       ];
+      const availableKeys = new Set();
+      const desktopSizes = [];
       for (const m of matchers) {
         const asset = data.assets.find((a) => a.name && a.name.toLowerCase().endsWith(m.ext));
-        if (!asset || !asset.browser_download_url) continue;
-        document.querySelectorAll(`[data-dl="${m.key}"]`).forEach((el) => {
-          el.setAttribute("href", asset.browser_download_url);
-        });
-        if (m.prefix && asset.size) {
+        if (asset && asset.browser_download_url) {
+          availableKeys.add(m.key);
+          document.querySelectorAll(`[data-dl="${m.key}"]`).forEach((el) => {
+            el.setAttribute("href", asset.browser_download_url);
+            el.removeAttribute("data-pending");
+            if (m.key === "ios") {
+              el.textContent = el.classList.contains("pill-primary") ? "Download IPA" : "Direct .ipa File";
+            }
+          });
+          if (m.prefix && asset.size) {
+            const formatted = formatMb(asset.size);
+            if (m.key === "macos" || m.key === "linux") {
+              desktopSizes.push(`${m.prefix} · ${formatted}`);
+            } else {
+              const badge = document.querySelector(`[data-size="${m.key}"]`);
+              if (badge) badge.textContent = `${m.prefix} · ${formatted}`;
+            }
+          }
+        } else {
+          // Zero-404 guard: never leave a dead release download link clickable
+          document.querySelectorAll(`[data-dl="${m.key}"]`).forEach((el) => {
+            el.setAttribute("href", cfg.releasesUrl);
+            el.setAttribute("target", "_blank");
+            el.setAttribute("rel", "noopener");
+            el.setAttribute("data-pending", m.key);
+          });
           const badge = document.querySelector(`[data-size="${m.key}"]`);
-          if (badge) badge.textContent = `${m.prefix} · ${formatMb(asset.size)}`;
+          if (badge && m.prefix) {
+            badge.textContent = `${m.prefix} · Coming Soon`;
+          }
         }
+      }
+      if (desktopSizes.length) {
+        const otherBadge = document.querySelector('[data-platform-card="desktop-other"] .chip-badge');
+        if (otherBadge) otherBadge.textContent = desktopSizes.join(" / ");
+      }
+      // If visitor's detected OS package isn't uploaded yet, route hero CTA cleanly to #downloads
+      const heroBtn = document.getElementById("heroPrimaryCta");
+      const detectedOs = detectPlatform();
+      if (heroBtn && detectedOs !== "ios" && !availableKeys.has(detectedOs)) {
+        heroBtn.setAttribute("href", "#downloads");
       }
     } catch {
       // Silently fall back to static config while repository is private or offline

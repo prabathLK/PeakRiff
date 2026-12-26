@@ -26,20 +26,29 @@ rootProject.name = "PeakRiff"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
+val desktopOnly = providers.gradleProperty("peakriff.desktopOnly")
+    .map { it.equals("true", ignoreCase = true) }
+    .getOrElse(false)
+
 include(
-    ":app",
-    ":core:common",
     ":core:model",
-    ":core:database",
-    ":core:datastore",
-    ":core:data",
-    ":core:player",
-    ":core:designsystem",
-    ":core:ui",
     ":core:stream",
-    ":feature:home",
-    ":feature:explore",
-    ":feature:library",
-    ":feature:settings",
     ":desktop",
 )
+
+if (!desktopOnly) {
+    include(
+        ":app",
+        ":core:common",
+        ":core:database",
+        ":core:datastore",
+        ":core:data",
+        ":core:player",
+        ":core:designsystem",
+        ":core:ui",
+        ":feature:home",
+        ":feature:explore",
+        ":feature:library",
+        ":feature:settings",
+    )
+}

@@ -53,10 +53,10 @@ window.PEAKRIFF_CONFIG = {
       label: "iOS",
       requirement: "iOS 16 – 26 (Unsigned IPA)",
       fileName: "PeakRiff-ios-unsigned.ipa",
-      url: "https://github.com/prabathLK/PeakRiff/releases/latest/download/PeakRiff-ios-unsigned.ipa",
-      sizeFallback: "IPA",
+      url: "https://github.com/prabathLK/PeakRiff/releases",
+      sizeFallback: "IPA · In Progress",
       format: "Unsigned IPA",
-      status: "sideload",
+      status: "building",
     },
     macos: {
       id: "macos",
