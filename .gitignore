@@ -112,6 +112,15 @@ baselineProfiles/
 .externalNativeBuild/
 .cxx/
 
+# iOS generated Xcode project & build artifacts (generated from ios/project.yml via XcodeGen)
+ios/*.xcodeproj/
+ios/*.xcworkspace/
+ios/build/
+DerivedData/
+*.mobileprovision
+*.dSYM.zip
+*.dSYM
+
 # Android Profiling
 *.trace
 *.heapprofd

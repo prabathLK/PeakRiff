@@ -19,7 +19,7 @@
 
 ---
 
-PeakRiff is an independent, privacy-first music player built in Kotlin with Jetpack Compose and Compose Multiplatform for Desktop. It focuses on stable playback, 60–120fps word-synced kinetic lyrics without GPU blur lag, offline quality selection, local-only listening stats, and encrypted Wi-Fi pairing between phone and PC — with zero ads, zero telemetry, and no required account.
+PeakRiff is an independent, privacy-first music player built in Kotlin (Jetpack Compose & Compose Multiplatform for Desktop) and native Swift / SwiftUI for iOS. It focuses on stable playback, 60–120fps word-synced kinetic lyrics without GPU blur lag, offline quality selection, local-only listening stats, and encrypted Wi-Fi pairing between phone and PC — with zero ads, zero telemetry, and no required account.
 
 ## Downloads
 
@@ -46,12 +46,13 @@ Step-by-step installation instructions (including all 4 iOS sideloading workflow
 
 ## Architecture & Modules
 
-PeakRiff is structured as a modular Kotlin workspace (`15` Gradle modules + static site):
+PeakRiff is structured as a modular multi-platform workspace (`15` Gradle modules + native SwiftUI iOS target + static site):
 
 ```text
 PeakRiff/
 ├── app/                   # Android entry point, Hilt root, adaptive navigation host
 ├── desktop/               # Compose Multiplatform Desktop client (Windows, macOS, Linux)
+├── ios/                   # Native SwiftUI iOS app (AVPlayer, kinetic lyrics, offline AAC, XCTest)
 ├── core/
 │   ├── common/            # Dispatchers, result helpers, shared utilities
 │   ├── model/             # Immutable domain models (tracks, lyrics, playlists, stats)
@@ -75,6 +76,7 @@ PeakRiff/
 - **Language & Async**: Kotlin 2.3, Coroutines & Flow, Kotlinx Serialization
 - **Android**: Jetpack Compose (`compose-bom:2026.12.00`), Material 3 (`1.5.0`), AndroidX Media3 (`1.11.1`), Room (`2.8.5`), Hilt (`2.59.2`), Coil 3, OkHttp 5, Android Keystore (`AES-256-GCM`)
 - **Desktop**: Compose Multiplatform (`1.10.3`), Skiko hardware-accelerated renderer, Lavaplayer (`2.2.7`), Java 21 `jpackage` native installers (`MSI`, `DMG`, `DEB`)
+- **iOS**: Swift `5.9`, SwiftUI (`iOS 16+`), `AVFoundation` (`AVPlayer` hardware AAC/HLS decoding), `MediaPlayer` Lock Screen & AirPods controls, `XcodeGen`, `XCTest`
 
 ## Building from Source
 

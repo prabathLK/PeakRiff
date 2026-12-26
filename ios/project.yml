@@ -1,0 +1,69 @@
+name: PeakRiff
+options:
+  bundleIdPrefix: com.prabath
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    MARKETING_VERSION: "1.0.4"
+    CURRENT_PROJECT_VERSION: "7"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    SUPPORTS_MACCATALYST: NO
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+targets:
+  PeakRiff:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+      - path: Resources/Fonts
+    info:
+      path: Resources/Info.plist
+    settings:
+      base:
+        PRODUCT_NAME: PeakRiff
+        PRODUCT_BUNDLE_IDENTIFIER: com.prabath.peakriff
+        INFOPLIST_FILE: Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_STYLE: Manual
+        ENABLE_PREVIEWS: NO
+        SWIFT_OPTIMIZATION_LEVEL: -Onone
+      configs:
+        Debug:
+          ENABLE_TESTABILITY: YES
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: -O
+          SWIFT_COMPILATION_MODE: wholemodule
+          ENABLE_TESTABILITY: NO
+
+  PeakRiffTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: PeakRiff
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.prabath.peakriff.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PeakRiff.app/PeakRiff"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  PeakRiff:
+    build:
+      targets:
+        PeakRiff: all
+        PeakRiffTests: [test]
+    test:
+      targets:
+        - name: PeakRiffTests
+          parallelizable: false
